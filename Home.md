@@ -9,7 +9,7 @@ This documentation covers everything from you using Protect for the first time, 
 ### [Compatibility](wiki/Compatibility)
 See what is required to run Protect properly.
 
-### [Confiscate vs Protect](wiki/Changelog)
+### [Confiscate vs Protect](wiki/Confiscate-vs-Protect)
 If you've been using Confiscate, see what's new between Confiscate and Protect and how to upgrade.
 
 # The Basics
