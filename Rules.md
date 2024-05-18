@@ -1,10 +1,10 @@
 Protect has a unique way of matching illegal items using rules. Rules are simple operators that can be customized to match unusual items or abnormal quantities of them.
 
-## Rule Files
+## Creating Custom Rule Files
 
 By default, we copy rules/main.rs file with examples and some preconfigured filters. You can remove this file and make as many .rs files as you wish in the rules/ folder. We will automatically load all of them. This is great for keeping rules organized.
 
-However, do not remove the groups.rs file as it's used for groups, see below.
+> Do not remove the groups.rs file as it's used for groups, see below.
 
 # Groups
 
@@ -18,7 +18,16 @@ That way, you can deal with of 100s rules easily without having to copy-paste op
 
 We match against material names using [our cross-version compatible name table](https://github.com/kangarko/Foundation/blob/master/src/main/java/org/mineacademy/fo/remain/CompMaterial.java). This includes legacy versions.
 
-Open rules/main.rs or make a new .rs file there and start creating. Each rule starts with the "match" operator.
+Open rules/main.rs or make a new .rs file there and start creating with the two operators below:
+
+Each line after the match starts with an operator. We invented a custom language to write these because there simply was no other way and yaml was ineffective.
+
+Below, the `<>` parameters are must-have whereas the `[]` ones are optional.
+
+# Must-Have Operators
+
+#### `match <materialName>`
+Each rule starts with the "match" operator. This is the core fundamental of every rule. A player’s item material type will be tested against the given expression (see below for documentation).
 
 > If you are familiar with ChatControl, please know that Protect does not support regular expressions. We use our own fast matcher (see below) for high performance instead.
 
@@ -28,6 +37,17 @@ What comes after the match is the material name. Four different ways of specifyi
 2. End it with * and we'll evaluate endings, example DIAMOND_* will match all diamond tools and blocks.
 3. Start with " and end with " to evaluate equal, example "DIAMOND" will only match DIAMOND but not DIAMOND_BLOCK.
 4. Otherwise we evaluate if message contains the pattern, example GRASS will match GRASS, TALL_GRASS, GRASS_BLOCK etc.
+
+Example:
+
+````
+match DIAMOND
+match "DIAMOND"
+match "DIAMOND_*"
+match "*_AXE"
+match GRASS|"STONE"
+match "DIAMOND"|"STONE"
+````
 
 You can use | to separate multiple matches i.e. DIAMOND_*|"GOLDEN_HOE" etc.
 
@@ -50,28 +70,9 @@ require tag length 256
 then confiscate
 ````
 
-## Using Regex
+#### Using Regex
 
 If you still want/need to use regex you can prefix your message with "* " and then match normally, i.e. "* ^DIAMOND_(SWORD|HOE)". Please note regex imposes a performance penalty (player inventory is 41 slots big, so each rule needs to be evaluated 41x times and regex is way slower than our own matcher).
-
-# Must-Have Operators
-
-Each line after the match starts with an operator. We invented a custom language to write these because there simply was no other way and yaml was ineffective.
-
-Below, the `<>` parameters are must-have whereas the `[]` ones are optional.
-
-#### `match <materialName>`
-This is the core fundamental of every rule. A player’s item material type will be tested against the given expression (see above for documentation).
-
-Example:
-````
-match DIAMOND
-match "DIAMOND"
-match "DIAMOND_*"
-match "*_AXE"
-match GRASS|"STONE"
-match "DIAMOND"|"STONE"
-````
 
 #### `name <rule name>`
 Give a rule a name that is unique to this rule. You can use it later with the `{rule_name}` variable.
