@@ -492,7 +492,7 @@ Commands that will be executed in the given order from the console, with server 
 #### `then bungeeconsole <server> <command1|command2>`
 Commands that will be sent to BungeeCord to be executed. Use | to define multiple commands, and use the `{player}` variable to get the player.
 
-**Make sure that you give yourself the "chatcontrol.command.forward" permission on BungeeCord also.**
+**You need VelocityControl or BungeeControl Red. Make sure that you give yourself the "chatcontrol.command.forward" permission on BungeeCord also.**
 
 The server variable can either be "bungee" (so we run the command on BungeeCord), "velocity" for Velocity, or a name of another server where the command should be forwarded. 
 
@@ -518,16 +518,13 @@ then toast WITCH_SPAWN_EGG Hello world!
 then toast WITCH_SPAWN_EGG CHALLENGE Hello world!
 ````
 
-#### `then notify <permission> <message or format>`
+#### `then notify <permission> <message>`
 Send the given message to every other player on your network/server that has the given permission. Used for staff notifications. You need ChatControl Red and VelocityControl or BungeeControl Red if you want cross-server sync.
-
-You can also specify a format name there to be used.
 
 Example:
 
 ````
-then notify chatcontrol.rules.swear &8[&4{rule_name} violation&8] &c{player} wrote: {original_message}
-then notify chatcontrol.rules.ad Ad_Info
+then notify protect.alert.admins &8[&4{rule_name} violation&8] &c{player} got his {item_type} confiscated
 ````
 
 #### `then discord <channel> <message>`
