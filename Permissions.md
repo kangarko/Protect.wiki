@@ -6,12 +6,6 @@ One of the cool parts about Protect is tat you can view the missing permission w
 
 ***
 
-## Important: PLEASE READ FIRST
-
-**1) If you are an operator or have the "*" permission and would like something not to apply for you**, simply give yourself that as a negative permission. 
-
-**2) To not get your inventory scanned, give yourself "protect.bypass.scan" explicitly even if you're an OP or have "*" permission. **
-
 ## Permissions List
 
 To list all permissions Protect has to offer, type "/protect perms". We moved our permissions list to the game because it was harder to maintain it here, and we can also show what permissions you have when you run this command in game.
