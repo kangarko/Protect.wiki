@@ -111,6 +111,6 @@ softdepend: [Protect]
 
 ### Step 4: Test
 
-You are done! The filter should now load and display in "/protect <table> ?". 
+You are done! The filter should now load and display in "`/protect <table> ?`". 
 
 If you believe you done everything right and it still won't show, open a new issue and we are happy to help!
