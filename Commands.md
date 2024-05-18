@@ -47,6 +47,8 @@ A complex command to view database logs for confiscated items, spied commands or
 
 There are many options, example: "/protect logs items date:1h location:here,10" will find all confiscated items in the last hour at your location within a 10-block radius.
 
+![Sample filter](https://i.imgur.com/PxMg9JA.png)
+
 ### /protect perms
 Display all plugin's permissions.
 
