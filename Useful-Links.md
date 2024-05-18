@@ -1,7 +1,10 @@
 Here is a collection of useful web resources that will make it easier for you to maintain both your server and your copy of this plugin.
 
-## Minecraft
-* [Paper](https://papermc.io). Paper is a Minecraft server based on Spigot, that aims to provide high grade of performance and versatility. 
+## Network Security
+* [Minecraft exploits and how to fix them
+](https://github.com/YouHaveTrouble/minecraft-exploits-and-how-to-fix-them). A comprehensive guide on network security through tweaks in your server software.
+
+## Useful Guides
 * [Color Codes](http://minecraft.gamepedia.com/Formatting_codes). A list of all available color codes that you may use within this plugin.
 
 ## Text Editors
