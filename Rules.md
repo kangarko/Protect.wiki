@@ -1,6 +1,6 @@
 Protect has a unique way of matching illegal items using rules. Rules are simple operators that can be customized to match unusual items or abnormal quantities of them.
 
-# Rule Files
+## Rule Files
 
 By default, we copy rules/main.rs file with examples and some preconfigured filters. You can remove this file and make as many .rs files as you wish in the rules/ folder. We will automatically load all of them. This is great for keeping rules organized.
 
@@ -54,13 +54,13 @@ then confiscate
 
 If you still want/need to use regex you can prefix your message with "* " and then match normally, i.e. "* ^DIAMOND_(SWORD|HOE)". Please note regex imposes a performance penalty (player inventory is 41 slots big, so each rule needs to be evaluated 41x times and regex is way slower than our own matcher).
 
-# Operators
+# Must-Have Operators
 
 Each line after the match starts with an operator. We invented a custom language to write these because there simply was no other way and yaml was ineffective.
 
 Below, the `<>` parameters are must-have whereas the `[]` ones are optional.
 
-#### Mandatory: `match <materialName>`
+#### `match <materialName>`
 This is the core fundamental of every rule. A player’s item material type will be tested against the given expression (see above for documentation).
 
 Example:
@@ -73,7 +73,7 @@ match GRASS|"STONE"
 match "DIAMOND"|"STONE"
 ````
 
-#### Mandatory: `name <rule name>`
+#### `name <rule name>`
 Give a rule a name that is unique to this rule. You can use it later with the `{rule_name}` variable.
 
 Example:
@@ -81,6 +81,216 @@ Example:
 ````
 name too-much-beacon
 ````
+
+# Item-Related Operators
+
+#### `require amount <number>`
+Only match this rule if the item stack ONLY FOR THE SCANNED SLOT in the inventory is over the given amount.
+
+IMPORTANT: This will only count one slot's size! Example: If you want to count how many total diamonds are in the inventory, use "require inventory amount" instead.
+
+#### `require name length <number>`
+Only match this rule if the item has a custom name and the custom name (without colors) exceeds the given size.
+
+#### `require name <name>`
+Only match this rule if the item has a custom name and the custom name (without colors) matches the given title.
+
+We use the same 4 matching modes as the "match" operator so you can use * and "" here too. See the main match operator for documentation.
+
+#### `require lore length <number>`
+Only match this rule if the item has a custom lore and it (without colors) exceeds the given size.
+
+#### `require lore <line1|line2||line3>`
+Only match this rule if the item has a custom lore and it (without colors) matches the given lore.
+
+We join the item's lore with "|". 
+
+Example: The item has lore
+
+"A mythical Boss
+Egg lore"
+
+To match this, use "require lore A mythical Boss|Egg lore"
+
+We use the same 4 matching modes as the "match" operator so you can use * and "" here too. See the main match 
+operator for documentation.
+
+#### `require durability <number with operand>`
+Only match this rule if the item's durability matches the given value. See examples below for syntax.
+
+Example:
+
+````
+require durability 20 # match if durability is equal to 20
+require durability > 5 # match if durability is 6 or greater
+require durability >= 5 # match if durability is 5 or greater
+require durability < 25 # match if durability is 24 or less
+require durability <= 25 # match if durability is 25 or less
+````
+
+#### `require potion amount <number>`
+Only match this rule if the item is a potion with at least the given amount of custom effects (potions can hold multiple custom effects and this is abused by hack clients, i.e. Wurst's Troll Potion).
+
+Example:
+
+````
+require potion amount 2
+````
+
+#### `require potion duration <durationTicks>`
+Only match this rule if the item is a potion and its effect lasts at least the given amount of ticks. Can be used to prevent infinite hacked potions.
+
+Example:
+
+````
+require potion duration 20 # match effects lasting over 1 second
+````
+
+#### `require potion amplifier <number>`
+Only match this rule if the item is a potion and its amplifier is at least the given number. Note that amplifier 0 means level 1, amplifier 1 means level 2 etc., because the base is 1 already.
+
+Example:
+
+````
+require potion amplifier 1 # match potions level 2 or greater
+````
+
+#### `require enchant level <number>`
+Only match this rule if the item has any enchant at least of the given level. See "ignore enchant" to ignore certain enchants. 
+
+#### `require tag length <size>`
+Only match this rule if the item's NBT tag is equals or exceeds the given number. Used to match i.e. Crash Chest from Wurst. You can use "/protect iteminfo nbt" to view what NBT tag of a held item is.
+
+Example:
+
+````
+require tag length 512
+````
+
+#### `require persistent tag <key> <value>`
+Only match this rule if the item's persistent metadata tag (https://www.youtube.com/watch?v=sQmNWUwK4DA) has the given key with the given value.
+
+IMPORTANT: The value will be returned with NBT prefix, see Data types: https://minecraft.fandom.com/wiki/NBT_format For example, to match if persistent tag called "Stamina" has byte tag 20, you need to type 20b 
+
+IMPORTANT: This only matches custom plugin-coded data tags. To access vanilla NBT, use "require script" and use the "nbt" instance in the script to navigate NBT. Note this is limited due to how vanilla works.
+
+Example:
+
+````
+require persistent tag CoreArena_Item true
+require persistent tag Stamina 1b
+````
+
+#### `ignore inventory title <title>`
+Ignore the item if it was opened in a container (i.e. chest) with the given title. We compare the title with colors removed.
+
+IMPORTANT: Protect ignores custom sized and custom named (colored) inventory titles by default.
+
+Example:
+
+````
+ignore inventory title Spartan AntiCheat
+````
+
+#### `ignore inventory amount <totalAmount>`
+Ignore the scan if the container with player inventory combined contains less than the given amount of the scanned item type.
+
+Example: If I hold 5x diamonds and I open a chest with 10x diamonds, together the container + my inventory hold 15x diamonds. If you want the scan to match when there is a total of 50x diamonds, you set the totalAmount to 50.
+
+Example:
+
+````
+ignore inventory amount 50
+````
+
+#### `ignore enchant <enchantName>`
+Ignore the scan if the item contains the given enchant. [See this link](https://github.com/kangarko/Foundation/blob/master/src/main/java/org/mineacademy/fo/remain/CompEnchantment.java) for valid enchant types.
+
+Example:
+
+````
+ignore enchant PROTECTION_EXPLOSIONS
+````
+
+#### `check stack size`
+Fire this rule if the item at the scanned slot is unnaturally stacked. I.e. 64x diamond swords when there can only be 1 per slot.
+
+Example:
+
+````
+check stack size
+````
+
+#### `check enchant not-applicable`
+Fire this rule if the item at the scanned slot has an enchant that is not possible to add on this item type with vanilla rules.
+
+Example:
+
+````
+check enchant not-applicable
+````
+
+#### `check enchant too-high`
+Fire this rule if the item at the scanned slot has an enchant with a level that is higher than vanilla rules permit.
+
+Example:
+
+````
+check enchant too-high
+````
+
+#### `then disenchant`
+Remove all enchantments from the item.
+
+Example:
+
+````
+then disenchant
+````
+
+#### `then nerf`
+Reduce the enchant level to the maximum allowed by vanilla.
+
+Example:
+
+````
+then neft
+````
+
+#### `then clone`
+Silently clones the item into the logs table. Use "/protect logs" to view it.
+
+IMPORTANT: To prevent duplicate clone, we add an invisible NBT tag to the item. Note that this will make the item unstackable with other items in the inventory so player can figure out that it's been flagged. There is no other way around this.
+
+Example:
+
+````
+then clone
+````
+
+#### `then confiscate excess`
+Attempts to remove the excessive amount of items of the same type from the inventory and logs to the database. Use "/protect logs" to view.
+
+Requires "require inventory amount" to be set. Example: I hold 64x beacons. The "require inventory amount" is set to 10. After "then confiscate excess" is fired, Protect will take 54x beacons so I am left with 10x in my inventory.
+
+Example:
+
+````
+then confiscate excess
+````
+
+#### `then confiscate`
+Remove the item at the scanned slot from the inventory and logs to the database. Use "/protect logs" to view.
+
+Requires "require inventory amount" to be set. Example: I hold 64x beacons. The "require inventory amount" is set to 10. After "then confiscate excess" is fired, Protect will take 54x beacons so I am left with 10x in my inventory.
+
+Example:
+
+````
+then confiscate
+````
+
+# Standard Operators
 
 #### `group <group name>`
 Assign a group to the rule. Multiple rules can have the same group to share operators into. See [Groups](Groups) for more info. 
