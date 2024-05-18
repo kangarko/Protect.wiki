@@ -1,8 +1,8 @@
 Groups allow you to put together operators from rules and call them at once, preventing duplicated code.
 
-Groups are stored in group.rs file and nowhere else. Attempting to create a group outside of this file will result in an error.
-
 ## Creating A Group
+
+> Groups are stored in group.rs file and nowhere else. Attempting to create a group outside of this file will result in an error.
 
 Open rules/groups.rs and make a new group using "group" operator. Give it a unique name since we will be referencing to it later.
 
