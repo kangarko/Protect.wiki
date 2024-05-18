@@ -1,0 +1,1 @@
+© MineAcademy | [Click here to learn how to code Minecraft plugins & grow your network in 20 days](https://mineacademy.org/project-orion?st=github&sc=wiki_protect)
