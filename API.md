@@ -95,7 +95,7 @@ public final class FilterGamemode extends Filter {
 
 ### Step 2: Register the filter
 
-Register your filter in your onEnable() method:
+Register your filter in your onLoad() method (or onPluginLoad() if using Foundation):
 
 ````java
 Filter.register("gamemode", new FilterGamemode());
