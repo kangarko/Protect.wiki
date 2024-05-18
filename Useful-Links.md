@@ -15,4 +15,4 @@ Here is a collection of useful web resources that will make it easier for you to
 
 ## Specials
 
-* [Project Orion](https://mineacademy.org/project-orion). This is a course on coding your own Minecraft plugins fast. Over 3,000 students have joined and tested Project Orion so far, and it's currently pronounced as the #1 platform to learn Minecraft plugins.
+* [Project Orion](https://mineacademy.org/project-orion). This is my course on coding your own Minecraft plugins fast. Over 3,000 students have joined and tested Project Orion so far, and it's currently pronounced as the #1 platform to learn Minecraft plugins.
