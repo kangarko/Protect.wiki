@@ -6,6 +6,14 @@ Protect and Confiscate are two very different plugins separated by 7 years of de
 
 Overall, Confiscate is a simple plugin made in 2017 when I was starting out, whereas Protect is an enterprise-grade solution which can be customized to fit any server's needs and is designed to secure even the most complex and customized networks.
 
-Here is a quick comparision:
+## Free license upgrade to Confiscate customer
+
+⚠️ If you're a Confiscate customer, for a limited time you can upgrade to Protect for free. [Check out the link in the top of Protect overview page at BuiltByBit](https://builtbybit.com/resources/protect-prevent-dupe-exploits.44847/) for more info. 
+
+## Upgrading
+
+⚠️ Due to vast structural and logical differences, it's not possible to upgrade between Protect and Confiscate automatically.
+
+## Visual comparison:
 
 ![Confiscate vs Protect](https://i.imgur.com/CNszW7N.png)
