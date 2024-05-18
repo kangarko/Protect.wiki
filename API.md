@@ -1,22 +1,22 @@
 Protect is not obfuscated so you can use all of it. If you are a developer, we offer you many ways how you can extend Protect to meet your needs for even the most complex networks.
 
-# Events
+## Events
 
 Currently, there is one event called PreRuleMatchEvent which is called when a rule is matched, before anything happens. You can customize the operator and actions there or cancel the scan.
 
-# Manual scan
+## Manual scan
 
 * Rule#filter - Call this to manually scan a container or a player.
 
-# Custom shop transaction logging
+## Custom shop transaction logging
 
 * Transaction#log - **Call this to log a shop transaction from your custom plugin.**
 
-# Custom filters
+## Custom filters
 
 To add custom database filtering in "/protect logs", you can create a new filter.
 
-## Step 1: Create a filter class
+### Step 1: Create a filter class
 
 Here is an example of a gamemode filter which will only display database logs for players in the given gamemodes. It supports multiple values: "filter:gamemode1|gamemode2". Example use: "/protect logs items gamemode:survival"
 
@@ -93,7 +93,7 @@ public final class FilterGamemode extends Filter {
 
 ````
 
-## Step 2: Register the filter
+### Step 2: Register the filter
 
 Register your filter in your onEnable() method:
 
@@ -101,7 +101,7 @@ Register your filter in your onEnable() method:
 Filter.register("gamemode", new FilterGamemode());
 ````
 
-## Step 3: Add Protect to softdepend
+### Step 3: Add Protect to softdepend
 
 Place Protect to softdepend in your plugin.yml
 
