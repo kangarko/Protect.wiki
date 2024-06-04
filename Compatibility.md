@@ -26,6 +26,7 @@ Database is supported with customizable driver for SQLite, MySQL, MariaDB and ot
 * ShopGUI
 * Shop
 * SignShop
+* EconomyShopGUI
 * more plugins you suggest!
 
 ## Minecraft Server
