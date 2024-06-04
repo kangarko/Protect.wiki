@@ -72,6 +72,9 @@ public final class Permissions {
 
 		@Permission("Permission to receive alerts when a command is executed.")
 		public static final String COMMAND_SPY = "protect.notify.commandspy";
+		
+		@Permission("Permission to receive alerts when a transaction is completed.")
+		public static final String TRANSACTION = "protect.notify.transaction";
 	}
 
 	@Permission("Permission to be placed in a group. Replace group name with the actual group name.")
