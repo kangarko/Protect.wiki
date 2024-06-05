@@ -1,6 +1,6 @@
 **Read this page carefully - live player and rule variables cannot be used everywhere. See the bottom of this page for broadcast variables that may be used in discord/global alert messages.**
 
-# Live player variables
+# 1. Live player variables
 
 The player-related variables you can use in operators inside rules/ for operators where there is a player object available. The player is the logged player whose items were confiscated.
 
@@ -62,7 +62,7 @@ The player-related variables you can use in operators inside rules/ for operator
 | {announce_prefix} or {prefix_announce} | Return the announce prefix from your localization. |
 | {data_X} | Returns a custom variable. This is set in rules with data-related operators, see [Rules](Rules). See rules/chat.rs for example (search for @bot name demo rule). |
 
-# Rule variables
+# 2. Rule variables
 
 The variables you can use in operators inside rules/.
 
@@ -77,7 +77,7 @@ The variables you can use in operators inside rules/.
 | {item_type_formatted} | The above but nicely formatted (i.e. Diamond Sword). |
 | {item_amount} | The amount of the itemstack in the inventory slot. |
 
-# Broadcast variables
+# 3. Broadcast variables
 
 The variables you can use in Discord or server broadcast messages (in settings.yml)
 
@@ -91,7 +91,7 @@ The variables you can use in Discord or server broadcast messages (in settings.y
 | {player_uid} | The logged player uuid. |
 | {gamemode} | The gamemode of the logged player. |
 
-## Broadcast rule variables
+## 3a. Broadcast rule variables
 
 Additional variables available for rules broadcast.
 
@@ -102,7 +102,7 @@ Additional variables available for rules broadcast.
 | {rule_name} | The rule that triggered the confiscation. |
 | {rule_match} | The raw match of the rule that triggered the confiscation. |
 
-## Command spy variables
+## 3b. Command spy variables
 
 Additional variables available for command spy broadcast.
 
@@ -111,7 +111,7 @@ Additional variables available for command spy broadcast.
 | {type} | Either "block" or "spy" depending on your settings.yml Command_Log.Block option. |
 | {command} | The logged command. |
 
-## Shop transaction variables
+## 3c. Shop transaction variables
 
 Additional variables available for shop transaction broadcast.
 
