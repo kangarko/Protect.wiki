@@ -1,3 +1,4 @@
+> Read this page carefully - live player and rule variables cannot be used everywhere. See the bottom of this page for broadcast variables that may be used in discord/global alert messages.
 
 # Live player variables
 
