@@ -13,6 +13,7 @@
 **Topics**
 * [Rules](Rules)
 * [Groups](Groups)
+* [Variables](Variables)
 
 **Developer**
 * [API](API)
