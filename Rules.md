@@ -193,6 +193,17 @@ Example:
 ignore inventory title Spartan AntiCheat
 ````
 
+#### `ignore tag <key>`
+Ignore the item has the given NBT tag. We use NBT-API library and check NBTItem#hasTag(key) so it will work if the tag is set at the root level.
+
+For example, our Boss plugin puts a tag with key Boss_V4 and value of the Boss name to each mob spawning egg before it's given to the player. To prevent its confiscation, you can use the following example:
+
+Example:
+
+````
+ignore tag Boss_V4
+````
+
 #### `ignore inventory amount <totalAmount>`
 Ignore the scan if the container with player inventory combined contains less than the given amount of the scanned item type.
 
