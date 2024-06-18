@@ -46,6 +46,7 @@ You can run Protect on the following Minecraft versions below. Please note that 
 
 | Minecraft Version | Compatibility |
 |:-:|---|
+| 1.21.x | Native. |
 | 1.20.x | Native. |
 | 1.19.x | Native. |
 | 1.18.x | Native. |
