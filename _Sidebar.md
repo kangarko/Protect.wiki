@@ -14,6 +14,7 @@
 * [Rules](Rules)
 * [Groups](Groups)
 * [Variables](Variables)
+* [Silent Confiscating](Silent-Confiscating)
 
 **Developer**
 * [API](API)
