@@ -85,6 +85,20 @@ name too-much-beacon
 
 # Item-Related Operators
 
+#### `require/ignore cause <cause1>|<cause2>`
+Only proceed with the rule if the cause of the scan is included (or excluded) in the given list separated by |.
+
+Available: manual (from /protect scan), period, player_join, player_death, world_change, command (any command configured in setting.yml), inventory_open, item_click and item_spawn
+
+See settings.yml scan section to configure the above in detail.
+
+Example:
+
+````
+ignore cause inventory_open|player_join
+require cause item_spawn
+````
+
 #### `require amount <number>`
 Only match this rule if the item stack ONLY FOR THE SCANNED SLOT in the inventory is over the given amount.
 
