@@ -353,22 +353,24 @@ begins {day} {month} {year}, {hour}:00
 expires {day} {month} {year}, {hour}:30
 ````
 
-#### `delay`
+#### `delay <time> [message]`
 How much time to wait before running this rule again? This is reset upon /reload or server restart.
 
 This delay is applied globally to all users.
 
 ````
 delay 6 seconds
+delay 6 seconds You must wait {delay} seconds before triggering this rule again!
 ````
 
-#### `player delay`
+#### `player delay <time> [message]`
 How much time to wait before running this rule again for this player? This is reset upon /reload or server restart.
 
 Works similar to the above operator, however, the "player delay" operator only affects a single user. 
 
 ````
 player delay 6 seconds
+player delay 6 seconds You must wait {player_delay} seconds before triggering this rule again!
 ````
 
 #### `require perm <permission> [message]`
