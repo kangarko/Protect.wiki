@@ -6,7 +6,7 @@ Protect is developed with stability and performance in mind. Instead of hiding p
 * Protect is compatible with custom GUIs as it ignores non-vanilla inventory titles by default and lets you ignore container types or custom inventories by name manually too.
 
 ## Java Version
-Java 8 or greater. Running Java 11+ on Minecraft older than 1.16 requires [LibraryHelper](https://mineacademy.org/libraryhelper) plugin.
+Java 8 or greater.
 
 ## Database (Optional)
 Database is supported with customizable driver for SQLite, MySQL, MariaDB and others. If you decide to use MySQL or MariaDB - your database need to support the "utf8mb4" charset (use utf8mb4_unicode_520_ci) otherwise it can not work with non-English item names.
@@ -53,7 +53,7 @@ You can run Protect on the following Minecraft versions below. Please note that 
 | 1.18.x | Native. |
 | 1.17.x | Native. |
 | 1.16.x | Native. |
-| 1.15.x | Native. [LibraryHelper](https://mineacademy.org/libraryhelper) required for Java 11+ here and below. |
+| 1.15.x | Native. |
 | 1.14.x | Native. |
 | 1.13.x | Native. |
 | 1.12.x | Native. |
