@@ -11,23 +11,6 @@ The player-related variables you can use in operators inside rules/ for operator
 | {tab_name} | Player's list name. |
 | {display_name} | Player's display name. |
 | {nick} or {player_nick} | Player's nick, or name if no nick. |
-| {player_prefix} | Vault plugin: Player's prefix. |
-| {player_suffix} | Vault plugin: Player's suffix. |
-| {player_group} | Vault plugin: Player's group name from your permissions plugin. |
-| {player_primary_group} | Vault plugin: Player's primary permission group. |
-| {chat_color} | Get player's chat color, if set, or empty. This formats the message. |
-| {chat_color_name} | Get player's color name, such as 'red', if set, or return 'none'. |
-| {chat_color_letter} | Get player's color code, such as '&c' for red, or return ''. |
-| {chat_decoration} | Get player's decoration, if set, or empty. This formats the message. |
-| {chat_decoration_name} | Get player's decoration name, such as 'bold', if set, or return 'none'. |
-| {chat_decoration_letter} | Get player's decoration code, such as '&l' for bold, or return ''. |
-| {channel_range} | Returns the current player channel's chat range (if defined - non-decimal) or `none` if the channel has no defined range. |
-| {receiver_prefix} | Shows the prefix of the receiver in private messages. Feature is limited on bungee due to the nature of parsing variables cross network. |
-| {town} | Towny plugin: Player's town, if any. |
-| {nation} | Towny plugin: Player's native, if any. |
-| {faction} | Factions, FactionsUUID or FactionsX: Player's faction, if any. |
-| {player_vanished} | Returns true or false if the player is vanished. |
-| {player_newcomer} | Returns true or false if the player is a [Newcomer](Newcomer). |
 | {country_code} | MAY BLOCK THE MAIN THREAD: Looks up player's country code from his IP. |
 | {country_name} | MAY BLOCK THE MAIN THREAD: Looks up player's country name from his IP. |
 | {region_name} | MAY BLOCK THE MAIN THREAD: Looks up player's region name from his IP. |
@@ -44,9 +27,6 @@ The player-related variables you can use in operators inside rules/ for operator
 | {date} | A time formatted according to your Date_Format in settings.yml |
 | {date_short} | A time formatted according to your Date_Format_Short in settings.yml |
 | {date_month} | A time formatted according to your Date_Format_Month in settings.yml |
-| {last_active} | Return the last active player date using Timestamp_Format from settings.yml. |
-| {last_active_elapsed} | Return the time in Xd Xm Xs since player's last join. |
-| {last_active_elapsed_seconds} | Return the time in seconds since player's last join. |
 | {chat_line} | A simple chat line. |
 | {chat_line_smooth} | A smooth chat line. |
 | {server_name} | The "server-name" key from server.properties, or if you use PlaceholderAPI with the server extension, from its file. |
@@ -54,12 +34,12 @@ The player-related variables you can use in operators inside rules/ for operator
 | {nms_version} | (Advanced) The NMS package number such as 1_20_R3 (Empty for 1.20.5+ on Paper.) |
 | {label} | Return our main command label. |
 | {plugin_prefix} | Return the Prefix key from your settings.yml |
-| {info_prefix} or {prefix_info} | Return the info prefix from your localization. |
-| {success_prefix} or {prefix_success} | Return the success prefix from your localization. |
-| {warn_prefix} or {prefix_warn} | Return the warn prefix from your localization. |
-| {error_prefix} or {prefix_error} | Return the error prefix from your localization. |
-| {question_prefix} or {prefix_question} | Return the question prefix from your localization. |
-| {announce_prefix} or {prefix_announce} | Return the announce prefix from your localization. |
+| {prefix_info} | Return the info prefix from your localization. |
+| {prefix_success} | Return the success prefix from your localization. |
+| {prefix_warn} | Return the warn prefix from your localization. |
+| {prefix_error} | Return the error prefix from your localization. |
+| {prefix_question} | Return the question prefix from your localization. |
+| {prefix_announce} | Return the announce prefix from your localization. |
 | {data_X} | Returns a custom variable. This is set in rules with data-related operators, see [Rules](Rules). See rules/chat.rs for example (search for @bot name demo rule). |
 
 # 2. Rule variables
