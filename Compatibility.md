@@ -43,7 +43,7 @@ Database is supported with customizable driver for SQLite, MySQL, MariaDB and ot
 | Server Distribution | Compatibility |
 |:-:|---|
 | Paper | Officially tested and supported. |
-| Folia | Beta support for core features only. |
+| Folia | Supported with minor limitations due to missing or broken APIs. |
 | Spigot, Purpur, UniverseSpigot, PandaSpigot, JesusSpigot, and others | Should work, untested. Protect accesses minimum NMS and has several safety mechanisms to prevent data loss. We recommend you watch your server logs for errors for 1-2 days. **When having issues, always test on Paper first before opening a ticket to save our time. We don't have the capacity to test our software on dozens of forks.** |
 | Craftbukkit | Supported for Minecraft <1.16. For newer versions, use Paper. |
 | Thermos/Cauldron 1.7.10 | Partial support for core features. |
@@ -69,4 +69,3 @@ You can run Protect on the following Minecraft versions below. Please note that 
 | 1.10.x | Native. |
 | 1.9.x | Native. |
 | 1.8.8 | Native. |
-| 1.7.10 | [BungeeChatAPI](https://bitbucket.org/kangarko/bungeechatapi/downloads/) required. |
