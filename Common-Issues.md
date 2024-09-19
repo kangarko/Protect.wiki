@@ -10,15 +10,12 @@ Here's a list of all of the most "popular" problems and solutions that people ha
 
 4. Read our Wiki. Takes 10 minutes but will save you 2 hours and more.
 
-***
+# Confiscation
 
-# Critical Issues
+### How do I stop Protect confiscating my admins or my own items? I have OP!
+You need to use a permissions plugin to explicitly give `protect.bypass.scan` permission.
 
-### Plugin won't start or shows up red in /plugins!
-Open a ticket and include a FULL STARTUP LOG from your server till it says 'Done!'. Upload it to pastebin.com and send it to us. Also include your PayPal transaction ID and BuiltByBit username to check your identity. **Only buyers receive support.**
-
-### Lost license / I purchased the plugin but don't have download access!
-We are not responsible for the paygate between the marketplace and your bank. Sometimes things can take up to 24 hours. However, if you still can't access your plugin, contact us through https://mineacademy.org/contact with your transaction ID, the plugin name and where you purchased it, and we will fix that quickly.
+# Configuration
 
 ### MySQL database failure
 If you're on Minecraft 1.8.8 or anything that's not the latest one, your server may have outdated database driver. MySQL 8.0 thus won't work. Use MariaDB instead. Minecraft 1.8.8 is confirmed to work with MariaDB but breaks with MySQL 8.0. Minecraft 1.17 and higher works with MySQL 8.0.
@@ -26,8 +23,6 @@ If you're on Minecraft 1.8.8 or anything that's not the latest one, your server 
 **Make sure to set your database collation to "utf8mb4_unicode_520_ci".**
 
 If you're getting "Specified key was too long; max key length is 767 bytes" or any other error make sure your database supports the "utf8mb4" charset (use utf8mb4_unicode_520_ci) otherwise it won't work. Also see this [StackOverflow](https://stackoverflow.com/questions/1814532/1071-specified-key-was-too-long-max-key-length-is-767-bytes) issue for solutions to upgrading your db driver.
-
-# Configuration
 
 ### Special characters are just showing as ? / Unicodes / Special characters not working
 
