@@ -238,6 +238,16 @@ Example:
 ignore enchant PROTECTION_EXPLOSIONS
 ````
 
+#### `ignore enchantlevel <level>`
+Ignore the scan if the item has only enchants less or equal the given level. Useful if your custom plugin gives enchants higher than vanilla.
+
+Example:
+
+````
+ignore enchantlevel 12
+````
+
+
 #### `check stack size`
 Fire this rule if the item at the scanned slot is unnaturally stacked. I.e. 64x diamond swords when there can only be 1 per slot.
 
@@ -258,6 +268,8 @@ check enchant not-applicable
 
 #### `check enchant too-high`
 Fire this rule if the item at the scanned slot has an enchant with a level that is higher than vanilla rules permit.
+
+See "ignore enchantlevel" to tweak this setting.
 
 Example:
 
