@@ -218,6 +218,16 @@ Example:
 ignore tag Boss_V4
 ````
 
+#### `ignore material <material1>|<material2>`
+Ignore the item if its material is one of [https://mineacademy.org/materials](https://mineacademy.org/materials). Use | to separate multiple materials. We evaluate each as equals.
+
+Example:
+
+````
+ignore material STONE
+ignore material PLAYER_HEAD|PLAYER_WALL_HEAD
+````
+
 #### `ignore inventory amount <totalAmount>`
 Ignore the scan if the container with player inventory combined contains less than the given amount of the scanned item type.
 
