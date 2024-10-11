@@ -221,6 +221,8 @@ ignore tag Boss_V4
 #### `ignore material <material1>|<material2>`
 Ignore the item if its material is one of [https://mineacademy.org/materials](https://mineacademy.org/materials). Use | to separate multiple materials. We evaluate each as equals.
 
+Supports *, see the main "match" at the top.
+
 Example:
 
 ````
